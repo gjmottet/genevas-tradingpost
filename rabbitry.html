@@ -1047,6 +1047,64 @@
             font-weight: bold;
             color: #f5e6d3;
         }
+        /* Slipper award highlight */
+        .award-highlight {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 1.75rem;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFE9A8 100%);
+            border: 3px solid #D4AC0D;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 0 0 1.75rem;
+            box-shadow: 0 8px 22px rgba(212, 172, 13, 0.25);
+        }
+        .award-highlight img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            display: block;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 0.6rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+        .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1D4E89;
+            color: #FFD54F;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.95rem;
+            border-radius: 20px;
+            margin-bottom: 0.85rem;
+        }
+        .award-text h4 {
+            color: #6B4F00;
+            font-size: 1.5rem;
+            margin: 0 0 0.4rem;
+            line-height: 1.25;
+        }
+        .award-text .award-fair {
+            color: #8A6D1F;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 0 0 0.75rem;
+        }
+        .award-text p {
+            color: #5D4A00;
+            font-size: 1rem;
+            line-height: 1.55;
+            margin: 0 0 0.6rem;
+        }
+        .award-text p:last-child {
+            margin-bottom: 0;
+        }
         .card-email-light {
             text-align: center;
             margin-top: 1rem;
@@ -1212,6 +1270,14 @@
             }
             .workshop-card {
                 padding: 1.5rem 1.2rem;
+            }
+            .award-highlight {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                padding: 1.15rem;
+            }
+            .award-highlight img {
+                max-height: 300px;
             }
         }
     </style>
@@ -1396,7 +1462,7 @@
                         <span class="trait-badge">Good breeder</span>
                         <span class="trait-badge">Chocolate genetics</span>
                     </div>
-                    <p>7 lb, thick coat with silvering. He's friendly with my husband (his favorite person) but aloof with me. Dam: Lucille (7.5 lb Champagne). Sire: Renee's Meat Buck (~11 lb, 1/2 Meat Mutt, 1/4 Silver Fox, 1/4 New Zealand). Dusty looks like a black Silver Fox himself and carries excellent size genetics — plus chocolate genetics from his dad, which we're hoping to pair with Dahlia to start a chocolate line here in Fairbanks. <strong>Free stud services to approved does</strong> — contact to discuss breeding.</p>
+                    <p>7 lb buck with a thick, silvered coat. Friendly with my husband, aloof with me. Carries excellent size and chocolate genetics. <strong>Free stud services to approved does</strong> — contact to discuss breeding.</p>
                 </div>
             </div>
 
@@ -1419,7 +1485,7 @@
                         <span class="trait-badge">Excellent growth curve</span>
                         <span class="trait-badge">Tattoo 6NRK2</span>
                     </div>
-                    <p>Black Silver Fox doe from <strong>Collins Castle Rabbits</strong> (Princeton, MN) — the birthplace of the Chocolate Silver Fox variety. Picked up at the 2026 ARBA National Convention in Reno. At just 7 months old she's already pushing <strong>11 lb</strong> with an excellent growth curve, and she won <strong>7th nationally as an intermediate Silver Fox doe</strong>. She's likely a chocolate carrier, so paired with Dusty (whose meat-mutt dad was chocolate) we're hoping to establish a chocolate line here in Fairbanks. She brings the size we've been working toward!</p>
+                    <p>Black Silver Fox doe from Collins Castle Rabbits (Princeton, MN), picked up at the 2026 ARBA National Convention in Reno. At 7 months she's already pushing <strong>11 lb</strong> and won <strong>7th nationally</strong> as an intermediate Silver Fox doe. Likely a chocolate carrier — we plan to pair her with Dusty to start a chocolate line here in Fairbanks.</p>
                 </div>
             </div>
 
@@ -1647,6 +1713,16 @@
             </div>
             <div class="card-content">
                 <h3>Cozy, Custom-Fit Fur Slippers</h3>
+                <div class="award-highlight">
+                    <img src="images/SewnDeptChamp2026.jpg" alt="Department Champion ribbon with hand-sewn rabbit skin slippers at the Southeast Alaska State Fair" loading="lazy" />
+                    <div class="award-text">
+                        <span class="award-badge">🏆 Department Champion</span>
+                        <h4>Sewn Department Winner</h4>
+                        <p class="award-fair">Southeast Alaska State Fair · Haines, Alaska · 2026</p>
+                        <p>These hand-sewn rabbit skin slippers — made from my own hand-tanned pelts — took top honors in the Sewn Department at the 2026 Southeast Alaska State Fair in Haines.</p>
+                        <p style="font-size:0.92rem; font-style:italic;">Every pair is still made the same way: traced to your feet, lined, and finished by hand.</p>
+                    </div>
+                </div>
                 <p><strong>Ready-Made Slippers</strong> – Occasionally available at craft fairs in various sizes. Stop by to try on!</p>
                 <div class="custom-note">
                     <strong>Custom Slippers – Made to Order</strong><br />Made from a tracing of your feet—perfect fit every time. One pelt for the fur ruff, sewn with canvas or leather (your choice).<br /><br /><strong>Turnaround:</strong> 8 weeks<br /><strong>Rush orders:</strong> Add $25 for 1-week completion (contact first to confirm)<br /><strong>Pricing:</strong> Materials deposit + labor (varies by size: baby to large adult). <strong>Visit contact page for a quote.</strong>
