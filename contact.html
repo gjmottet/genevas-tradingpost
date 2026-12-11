@@ -23,9 +23,7 @@
             --uaf-gold: #FFC72C;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         /* ---------- Header ---------- */
         .page-header {
@@ -47,18 +45,8 @@
             pointer-events: none;
             line-height: 1;
         }
-        .page-header::before {
-            top: 0.5rem;
-            left: 1.5rem;
-            font-size: 5rem;
-            transform: rotate(12deg);
-        }
-        .page-header::after {
-            bottom: 0.5rem;
-            right: 1.5rem;
-            font-size: 4rem;
-            transform: rotate(-18deg);
-        }
+        .page-header::before { top: 0.5rem; left: 1.5rem; font-size: 5rem; transform: rotate(12deg); }
+        .page-header::after  { bottom: 0.5rem; right: 1.5rem; font-size: 4rem; transform: rotate(-18deg); }
 
         .page-header h1 {
             position: relative;
@@ -103,7 +91,7 @@
             transform: translateY(-2px);
         }
 
-        /* ---------- Main single-column wrap ---------- */
+        /* ---------- Page wrap ---------- */
         .page-wrap {
             max-width: 1100px;
             margin: 0 auto;
@@ -138,29 +126,96 @@
             margin: -0.5rem 0 1.75rem 0;
         }
 
-        /* ---------- Contact hero (email + shipping) ---------- */
-        .contact-hero {
+        /* ============================================
+           COHESIVE TOP-OF-PAGE INFO GRID
+           ============================================ */
+        .contact-top-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.75rem;
-            margin-bottom: 2rem;
+            grid-template-columns: minmax(240px, 320px) 1fr;
+            gap: 1.5rem;
+            align-items: stretch;
+            margin-bottom: 1.5rem;
         }
 
-        .email-block h3,
-        .info-item h3 {
-            color: #2c3e50;
-            margin: 0 0 0.75rem 0;
-            font-size: 1.25rem;
+        /* Sunflower framed box on the far left */
+        .sunflower-box {
+            background: #f9f3e9;
+            border: 2px solid var(--winter-blue-light);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.06);
         }
 
+        .sunflower-box img {
+            width: 100%;
+            flex: 1 1 auto;
+            object-fit: cover;
+            display: block;
+            min-height: 300px;
+            transition: transform 0.3s ease;
+        }
+
+        .sunflower-box:hover img {
+            transform: scale(1.02);
+        }
+
+        .sunflower-box .sunflower-caption {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5d4037;
+            background: #f0e0c0;
+            border-top: 1px solid #d4a373;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        /* Right-side column (email + shipping) */
+        .contact-top-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Shared box style used everywhere in the top section */
+        .info-box {
+            background: white;
+            border: 2px solid var(--winter-blue-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.06);
+        }
+
+        .info-box h3 {
+            color: var(--winter-blue-dark);
+            margin: 0 0 0.75rem;
+            font-size: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--winter-blue-pale);
+        }
+
+        .info-box h4 {
+            color: var(--winter-blue-dark);
+            margin: 0 0 0.75rem;
+            font-size: 1.1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--winter-blue-pale);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Email block */
         .email-btn {
             display: inline-block;
             background: var(--winter-blue);
             color: white;
-            padding: 1rem 2rem;
+            padding: 0.9rem 1.8rem;
             border-radius: 50px;
             font-weight: bold;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             border: none;
             cursor: pointer;
             transition: transform 0.3s, background 0.3s;
@@ -180,116 +235,44 @@
             font-style: italic;
         }
 
-        .shipping-card {
-            background: var(--winter-frost);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border: 2px solid var(--winter-blue);
-        }
-
-        .shipping-card h4 {
-            color: var(--winter-blue-dark);
-            margin: 0 0 0.8rem 0;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
+        /* Shipping content */
         .shipping-card p {
             margin: 0.4rem 0;
             color: #2c3e50;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             line-height: 1.55;
         }
 
-        .shipping-rate {
-            font-weight: bold;
-        }
-
-        .shipping-international {
-            color: #34495e;
-            font-size: 0.92rem;
-        }
+        .shipping-rate { font-weight: bold; }
+        .shipping-international { color: #34495e; font-size: 0.92rem; }
 
         .shipping-details {
             margin-top: 0.8rem;
-            border-top: 1px dashed var(--winter-blue);
+            border-top: 1px dashed var(--winter-blue-light);
             padding-top: 0.8rem;
             font-size: 0.92rem;
         }
 
-        .shipping-bold {
-            font-weight: bold;
-        }
+        .shipping-bold { font-weight: bold; }
 
-        /* ---------- Info trio ---------- */
+        /* Info trio below (Based In / Available For / Commission) */
         .info-trio {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
-            margin: 2rem 0;
-            padding: 1.75rem;
-            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
-            border-radius: 12px;
         }
 
-        .info-item {
-            padding-left: 1rem;
-            border-left: 3px solid var(--winter-blue-light);
-        }
-
-        .info-item p {
-            color: #34495e;
-            margin: 0.3rem 0;
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        .info-item ul {
+        .info-trio .info-box ul {
             margin: 0;
             padding-left: 1.1rem;
         }
 
-        .info-item ul li {
+        .info-trio .info-box p,
+        .info-trio .info-box li {
             color: #34495e;
             margin: 0.3rem 0;
-            line-height: 1.5;
+            line-height: 1.55;
             font-size: 0.98rem;
-        }
-
-        /* ---------- Sunflower ---------- */
-        .sunflower-container {
-            margin: 1rem auto 0;
-            max-width: 500px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            background: #f9f3e9;
-        }
-
-        .sunflower-image {
-            width: 100%;
-            height: auto;
-            max-height: 500px;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .sunflower-image:hover {
-            transform: scale(1.02);
-        }
-
-        .sunflower-caption {
-            padding: 0.8rem;
-            text-align: center;
-            font-size: 0.95rem;
-            color: #5d4037;
-            background: #f0e0c0;
-            border-top: 1px solid #d4a373;
-            font-style: italic;
-            letter-spacing: 0.5px;
         }
 
         /* ---------- Event sections ---------- */
@@ -303,9 +286,7 @@
             border-bottom: 1px solid var(--winter-blue-pale);
         }
 
-        .event-group-title:first-of-type {
-            margin-top: 0;
-        }
+        .event-group-title:first-of-type { margin-top: 0; }
 
         .event-grid {
             display: grid;
@@ -326,6 +307,18 @@
         .event-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Event card thumbnail */
+        .event-card-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.9rem;
+            display: block;
+            border: 1px solid var(--winter-blue-pale);
+            background: var(--winter-frost);
         }
 
         .event-card h3 {
@@ -359,42 +352,25 @@
             font-size: 0.92rem !important;
         }
 
-        .event-description em {
-            color: var(--winter-blue);
-            font-style: italic;
-        }
+        .event-description em { color: var(--winter-blue); font-style: italic; }
 
-        /* UAF-themed card */
+        /* UAF card */
         .event-card.uaf {
             border-left-color: var(--uaf-navy);
             background: linear-gradient(135deg, #FFFDF5 0%, #FFF9E6 100%);
             border-color: #F5E2A8;
         }
+        .event-card.uaf h3 { color: var(--uaf-navy); }
+        .event-card.uaf .event-date { background: var(--uaf-navy); color: var(--uaf-gold); }
 
-        .event-card.uaf h3 {
-            color: var(--uaf-navy);
-        }
-
-        .event-card.uaf .event-date {
-            background: var(--uaf-navy);
-            color: var(--uaf-gold);
-        }
-
-        /* Persephone-themed card */
+        /* Persephone card */
         .event-card.persephone {
             border-left-color: var(--persephone-purple);
             background: linear-gradient(135deg, #FBF7FC 0%, #F5EBF7 100%);
             border-color: #D7BDE2;
         }
-
-        .event-card.persephone h3 {
-            color: var(--persephone-dark);
-        }
-
-        .event-card.persephone .event-date {
-            background: var(--persephone-purple);
-            color: white;
-        }
+        .event-card.persephone h3 { color: var(--persephone-dark); }
+        .event-card.persephone .event-date { background: var(--persephone-purple); color: white; }
 
         /* TBA cards */
         .event-card.tba {
@@ -405,18 +381,14 @@
             border-color: var(--winter-blue-light);
             box-shadow: none;
         }
-
-        .event-card.tba h3 {
-            color: var(--winter-blue-mid);
-        }
-
+        .event-card.tba h3 { color: var(--winter-blue-mid); }
         .event-card.tba .event-date {
             background: white;
             color: var(--winter-blue-mid);
             border: 1px dashed var(--winter-blue-light);
         }
 
-        /* ---------- Past events details ---------- */
+        /* ---------- Past events ---------- */
         .past-events {
             border-top: 2px dashed var(--winter-blue-pale);
             padding-top: 1rem;
@@ -433,10 +405,7 @@
             border-bottom: 2px solid var(--winter-blue-light);
             margin-bottom: 1.5rem;
         }
-
-        .past-events summary::-webkit-details-marker {
-            display: none;
-        }
+        .past-events summary::-webkit-details-marker { display: none; }
 
         .past-events summary::after {
             content: "▼";
@@ -448,10 +417,7 @@
             font-size: 1rem;
             transition: transform 0.3s ease;
         }
-
-        .past-events[open] summary::after {
-            transform: translateY(-50%) rotate(180deg);
-        }
+        .past-events[open] summary::after { transform: translateY(-50%) rotate(180deg); }
 
         .past-grid {
             display: grid;
@@ -468,11 +434,13 @@
 
         .past-card-image {
             width: 100%;
-            height: 130px;
+            height: 150px;
             object-fit: cover;
             border-radius: 6px;
             margin-bottom: 0.8rem;
             display: block;
+            border: 1px solid #E2E8F0;
+            background: white;
         }
 
         .past-badge {
@@ -502,12 +470,11 @@
             line-height: 1.5;
         }
 
-        /* ---------- Bio section ---------- */
+        /* ---------- Bio ---------- */
         .bio-card {
             background: linear-gradient(135deg, #e8f4f8 0%, #f0f7ff 100%);
             border-left-color: #9b59b6;
         }
-
         .bio-card h2 {
             color: #2c3e50;
             text-align: center;
@@ -533,10 +500,7 @@
             display: block;
             margin: 0 auto;
         }
-
-        .story-intro-image img:hover {
-            transform: scale(1.02);
-        }
+        .story-intro-image img:hover { transform: scale(1.02); }
 
         .story-intro-image .image-caption {
             font-size: 0.85rem;
@@ -556,14 +520,8 @@
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
-
-        .bio-story p {
-            margin: 0 0 1.2rem 0;
-        }
-
-        .bio-story p:last-child {
-            margin-bottom: 0;
-        }
+        .bio-story p { margin: 0 0 1.2rem 0; }
+        .bio-story p:last-child { margin-bottom: 0; }
 
         .credentials-box {
             background: white;
@@ -597,7 +555,6 @@
             padding-left: 1.8rem;
             position: relative;
         }
-
         .credentials-list li::before {
             content: "•";
             color: #9b59b6;
@@ -620,11 +577,7 @@
             padding: 0;
         }
 
-        .homestead-image {
-            flex: 1.1;
-            min-width: 250px;
-        }
-
+        .homestead-image { flex: 1.1; min-width: 250px; }
         .homestead-image img {
             width: 100%;
             height: 100%;
@@ -664,7 +617,7 @@
             font-size: 0.95rem;
         }
 
-        /* ---------- Donation banner ---------- */
+        /* ---------- Donations ---------- */
         .donation-banner {
             background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
             padding: 2.5rem;
@@ -707,26 +660,11 @@
             min-width: 200px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
-
-        .donate-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .venmo-btn {
-            background: #3f51b5;
-        }
-
-        .venmo-btn:hover {
-            background: #303f9f;
-        }
-
-        .paypal-btn {
-            background: #0070ba;
-        }
-
-        .paypal-btn:hover {
-            background: #005ea6;
-        }
+        .donate-btn:hover { transform: scale(1.05); }
+        .venmo-btn { background: #3f51b5; }
+        .venmo-btn:hover { background: #303f9f; }
+        .paypal-btn { background: #0070ba; }
+        .paypal-btn:hover { background: #005ea6; }
 
         .donation-note {
             font-size: 0.98rem;
@@ -752,10 +690,7 @@
             font-size: 1.05rem;
             transition: background 0.3s ease;
         }
-
-        .back-btn:hover {
-            background: #95a5a6;
-        }
+        .back-btn:hover { background: #95a5a6; }
 
         /* ---------- Footer ---------- */
         footer {
@@ -768,44 +703,19 @@
 
         /* ---------- Responsive ---------- */
         @media (max-width: 820px) {
-            .contact-hero {
-                grid-template-columns: 1fr;
-            }
-
-            .homestead-tour-card {
-                flex-direction: column;
-            }
-
-            .homestead-image {
-                min-height: 250px;
-            }
-
-            .homestead-text {
-                padding: 1.5rem;
-            }
+            .contact-top-grid { grid-template-columns: 1fr; }
+            .sunflower-box img { min-height: 240px; max-height: 320px; }
+            .homestead-tour-card { flex-direction: column; }
+            .homestead-image { min-height: 250px; }
+            .homestead-text { padding: 1.5rem; }
         }
 
         @media (max-width: 640px) {
-            .page-wrap {
-                padding: 1.5rem 1rem 1rem;
-                gap: 1.75rem;
-            }
-
-            .section-card {
-                padding: 1.75rem 1.35rem;
-            }
-
-            .section-card h2 {
-                font-size: 1.5rem;
-            }
-
-            .page-header h1 {
-                font-size: 1.9rem;
-            }
-
-            .page-header p {
-                font-size: 1rem;
-            }
+            .page-wrap { padding: 1.5rem 1rem 1rem; gap: 1.75rem; }
+            .section-card { padding: 1.75rem 1.35rem; }
+            .section-card h2 { font-size: 1.5rem; }
+            .page-header h1 { font-size: 1.9rem; }
+            .page-header p { font-size: 1rem; }
 
             nav a {
                 display: block;
@@ -814,56 +724,18 @@
                 max-width: 280px;
             }
 
-            .event-grid,
-            .past-grid {
-                grid-template-columns: 1fr;
-            }
+            .event-grid, .past-grid, .info-trio { grid-template-columns: 1fr; }
 
-            .info-trio {
-                padding: 1.25rem;
-            }
+            .bio-story { padding: 1.35rem; font-size: 1rem; }
+            .credentials-list { grid-template-columns: 1fr; }
 
-            .info-item {
-                padding-left: 0.75rem;
-            }
+            .donation-banner { padding: 1.75rem 1.25rem; }
+            .donation-banner h3 { font-size: 1.55rem; }
+            .donation-banner p { font-size: 1rem; }
+            .donation-buttons { flex-direction: column; align-items: center; }
+            .donate-btn { width: 85%; }
 
-            .bio-story {
-                padding: 1.35rem;
-                font-size: 1rem;
-            }
-
-            .credentials-list {
-                grid-template-columns: 1fr;
-            }
-
-            .donation-banner {
-                padding: 1.75rem 1.25rem;
-            }
-
-            .donation-banner h3 {
-                font-size: 1.55rem;
-            }
-
-            .donation-banner p {
-                font-size: 1rem;
-            }
-
-            .donation-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .donate-btn {
-                width: 85%;
-            }
-
-            .past-events summary {
-                font-size: 1.5rem;
-            }
-
-            .sunflower-container {
-                max-width: 100%;
-            }
+            .past-events summary { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -884,51 +756,64 @@
 
     <main class="page-wrap">
 
-        <!-- ============ CONTACT INFO ============ -->
+        <!-- ============ CONTACT INFO — cohesive grid ============ -->
         <section class="section-card">
             <h2>Contact &amp; Commission Info</h2>
 
-            <div class="contact-hero">
-                <div class="email-block">
-                    <h3>Email</h3>
-                    <button onclick="sendEmail()" class="email-btn">
-                        <span style="font-size:1.3rem;">✉️</span> Click to Email Me
-                    </button>
-                    <p class="email-note">No spam, just rabbits and art! 🐰</p>
+            <!-- Row 1: sunflower (far left) + email + shipping -->
+            <div class="contact-top-grid">
 
-                    <script>
-                    function sendEmail() {
-                        var user = "gjmottet";
-                        var domain = "gmail.com";
-                        window.location.href = "mailto:" + user + "@" + domain;
-                    }
-                    </script>
-
-                    <noscript>
-                        <div style="background:#f8d7da; padding:1rem; border-radius:5px; margin-top:0.75rem;">
-                            <p style="margin:0;">Please enable JavaScript to use the email button.</p>
-                        </div>
-                    </noscript>
+                <!-- Sunflower box, far left -->
+                <div class="sunflower-box">
+                    <img src="images/Sunflower2.jpg" alt="Tall sunflower growing in front of our Gustavus home">
+                    <div class="sunflower-caption">🌻 Sunflower growing in front of our Gustavus house</div>
                 </div>
 
-                <div class="shipping-card">
-                    <h4><span>📦</span> I Ship Anywhere!</h4>
-                    <p class="shipping-rate">$15 flat rate shipping in the US via USPS</p>
-                    <p class="shipping-international">International orders: please contact me for special arrangements</p>
-                    <p class="shipping-details">
-                        <span class="shipping-bold">📅 Shipping day:</span> Tuesdays, April–October, from Gustavus Post Office
-                    </p>
+                <!-- Right column: email box + shipping box -->
+                <div class="contact-top-right">
+
+                    <div class="info-box email-block">
+                        <h3>✉️ Email</h3>
+                        <button onclick="sendEmail()" class="email-btn">Click to Email Me</button>
+                        <p class="email-note">No spam, just rabbits and art! 🐰</p>
+
+                        <script>
+                        function sendEmail() {
+                            var user = "gjmottet";
+                            var domain = "gmail.com";
+                            window.location.href = "mailto:" + user + "@" + domain;
+                        }
+                        </script>
+
+                        <noscript>
+                            <div style="background:#f8d7da; padding:1rem; border-radius:5px; margin-top:0.75rem;">
+                                <p style="margin:0;">Please enable JavaScript to use the email button.</p>
+                            </div>
+                        </noscript>
+                    </div>
+
+                    <div class="info-box shipping-card">
+                        <h4>📦 I Ship Anywhere!</h4>
+                        <p class="shipping-rate">$15 flat rate shipping in the US via USPS</p>
+                        <p class="shipping-international">International orders: please contact me for special arrangements</p>
+                        <p class="shipping-details">
+                            <span class="shipping-bold">📅 Shipping day:</span> Tuesdays, April–October, from Gustavus Post Office
+                        </p>
+                    </div>
+
                 </div>
             </div>
 
+            <!-- Row 2: three matching info boxes -->
             <div class="info-trio">
-                <div class="info-item">
+
+                <div class="info-box">
                     <h3>Based In</h3>
                     <p>Gustavus (Summer)</p>
                     <p>Fairbanks (Winter)</p>
                 </div>
 
-                <div class="info-item">
+                <div class="info-box">
                     <h3>Available For</h3>
                     <ul>
                         <li>Art commissions</li>
@@ -939,15 +824,11 @@
                     </ul>
                 </div>
 
-                <div class="info-item">
+                <div class="info-box">
                     <h3>Commission Process</h3>
                     <p>Contact me to discuss your vision. Prices based on time and material.</p>
                 </div>
-            </div>
 
-            <div class="sunflower-container">
-                <img src="images/Sunflower2.jpg" alt="Tall sunflower growing in front of our Gustavus home" class="sunflower-image">
-                <div class="sunflower-caption">🌻 Sunflower growing in front of our Gustavus house</div>
             </div>
         </section>
 
@@ -959,7 +840,6 @@
             <h3 class="event-group-title">Confirmed</h3>
             <div class="event-grid">
 
-                <!-- Goldstream Farmers Market -->
                 <div class="event-card">
                     <h3>🧺 Goldstream Farmers Market</h3>
                     <div class="event-date">Opening Sunday, December 13</div>
@@ -967,7 +847,6 @@
                     <div class="event-description">Handmade textile art, fantasy pieces, and seasonal goods. <em>First market of the season — come say hi!</em></div>
                 </div>
 
-                <!-- UAF Indigenous Appreciation Basketball -->
                 <div class="event-card uaf">
                     <h3>🏀 UAF Indigenous Appreciation Basketball</h3>
                     <div class="event-date">Sunday, January 23, 2027</div>
@@ -976,7 +855,6 @@
                     <div class="event-description">Vending in the lobby before each game and at halftime. Navy &amp; gold Nanooks momentos — plus the debut of a new polar bear design!</div>
                 </div>
 
-                <!-- Persephone's Lair -->
                 <div class="event-card persephone">
                     <h3>🏺 Persephone's Underworld Fantasy Ball</h3>
                     <div class="event-date">Saturday, February 13, 2027</div>
@@ -989,16 +867,16 @@
             <h3 class="event-group-title">Coming 2027</h3>
             <div class="event-grid">
 
-                <!-- Sunday Market at A&E -->
                 <div class="event-card tba">
+                    <img src="images/BunnyPettingZooImage.jpg" alt="Bunny petting zoo at the Sunday Market" class="event-card-image">
                     <h3>🌞 Sunday Market at A&amp;E Trading Company</h3>
                     <div class="event-date">Sundays, June–August (TBA)</div>
                     <p>Near the Community Garden</p>
                     <div class="event-description">Free bunny petting zoo, plant starts, art, and handmade goods. Come watch our bunnies grow up!</div>
                 </div>
 
-                <!-- Gustavus 2nd Saturday Market -->
                 <div class="event-card tba">
+                    <img src="images/May9SecondSaturdayMarket2026.jpg" alt="Gustavus 2nd Saturday Market booth" class="event-card-image">
                     <h3>🛍️ Gustavus 2nd Saturday Market</h3>
                     <div class="event-date">April–October (TBA)</div>
                     <p>Gustavus Community Center</p>
@@ -1015,14 +893,12 @@
 
                 <div class="past-grid">
 
-                    <!-- MTCVC Holiday Bazaar — happening this weekend; move to Past once done -->
                     <div class="past-card">
                         <span class="past-badge">Past</span>
                         <h4>2026 MTCVC Holiday Bazaar</h4>
                         <p>December 11–12, 2026 · Morris Thompson Cultural &amp; Visitors Center</p>
                     </div>
 
-                    <!-- LARS — with photo from the event -->
                     <div class="past-card">
                         <img src="images/LARS.jpg" alt="LARS Holiday Market booth" class="past-card-image">
                         <span class="past-badge">Past</span>
@@ -1030,28 +906,26 @@
                         <p>November 18, 2026 · Large Animal Research Station, UAF</p>
                     </div>
 
-                    <!-- West Ridge -->
                     <div class="past-card">
+                        <img src="images/AuroraRabbitSkinHat1.jpg" alt="Aurora Over the Home Range unchanca at West Ridge Art Show" class="past-card-image">
                         <span class="past-badge">Past</span>
                         <h4>West Ridge Craft &amp; Art Show</h4>
                         <p>November 13, 2026 · West Ridge</p>
+                        <p style="margin-top:0.4rem;"><em>Featured: Aurora Over the Home Range</em></p>
                     </div>
 
-                    <!-- PopCon -->
                     <div class="past-card">
                         <span class="past-badge">Past</span>
                         <h4>PopCon Fairbanks</h4>
                         <p>November 6–7, 2026 · University of Alaska Fairbanks</p>
                     </div>
 
-                    <!-- First Friday -->
                     <div class="past-card">
                         <span class="past-badge">Past</span>
                         <h4>First Friday Art Show</h4>
-                        <p>November 2026 · Keith B. Mather Library, Geophysical Institute, UAF</p>
+                        <p>November 2025 · Keith B. Mather Library, Geophysical Institute, UAF</p>
                     </div>
 
-                    <!-- Fantasy Ball 2026 -->
                     <div class="past-card">
                         <span class="past-badge">Past</span>
                         <h4>Fantasy Ball 2026</h4>
