@@ -275,7 +275,7 @@
 
         .feature-piece-inner {
             display: grid;
-            grid-template-columns: 1.05fr 1fr;
+            grid-template-columns: 1.2fr 1fr;
             background: white;
             border-radius: 18px;
             overflow: hidden;
@@ -286,23 +286,23 @@
         .feature-images {
             background: linear-gradient(135deg, #f9f3ff 0%, #f0e6ff 100%);
             display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+            flex-direction: column;
+            gap: 1.5rem;
             align-items: center;
             justify-content: center;
-            padding: 1.75rem;
+            padding: 2rem;
         }
 
         .feature-images img {
-            max-width: 48%;
-            max-height: 300px;
+            max-width: 100%;
+            max-height: 420px;
             width: auto;
             height: auto;
             object-fit: contain;
             background: white;
-            padding: 0.4rem;
+            padding: 0.5rem;
             border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
         }
 
         .feature-text {
@@ -844,8 +844,7 @@
             }
 
             .feature-images img {
-                max-width: 46%;
-                max-height: 240px;
+                max-height: 360px;
             }
         }
 
